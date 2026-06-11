@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Parking System — Architecture</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#0a1628;color:#e2e8f0;line-height:1.45}
+  h1{text-align:center;color:#00e5c7;padding:24px 16px 6px;font-size:1.4rem}
+  .sub{text-align:center;color:#8899aa;font-size:.85rem;margin-bottom:20px}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 16px 50px}
+  svg{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 28px;font-size:.75rem}
+  .legend span{padding:4px 10px;border-radius:4px;border:1px solid}
+  .start{background:#1a1040;border-color:#ab47bc;color:#e1bee7}
+  .menu{background:#0d2840;border-color:#42a5f5;color:#90caf9}
+  .input{background:#1b3d1b;border-color:#66bb6a;color:#a5d6a7}
+  .valid{background:#3d2010;border-color:#f9a825;color:#ffe082}
+  .ok{background:#0d3344;border-color:#00e5c7;color:#80cbc4}
+  .err{background:#3d1010;border-color:#ef5350;color:#ef9a9a}
+  .mem{background:#2a1f08;border-color:#f9a825;color:#ffe082}
+</style>
+</head>
+<body>
+
+<h1>Smart Parking Management System — Full Navigation Map</h1>
+<p class="sub">Kigali City | C++ | In-Memory | Motorcycle · Car · Truck</p>
+
+<div class="legend">
+  <span class="start">Start / Exit</span>
+  <span class="menu">Menu Screen</span>
+  <span class="input">User Input</span>
+  <span class="valid">Validation</span>
+  <span class="ok">Success Output</span>
+  <span class="err">Error / Retry</span>
+  <span class="mem">In-Memory Store</span>
+</div>
+
+<div class="wrap">
+
+<svg viewBox="0 0 1400 3200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#00e5c7"/></marker>
+    <marker id="e" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#ef5350"/></marker>
+  </defs>
+
+  <!-- START -->
+  <rect x="580" y="10" width="240" height="40" rx="8" fill="#1a1040" stroke="#ab47bc" stroke-width="2"/>
+  <text x="700" y="35" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">START PROGRAM</text>
+  <line x1="700" y1="50" x2="700" y2="70" stroke="#00e5c7" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- WELCOME -->
+  <rect x="480" y="72" width="440" height="56" rx="8" fill="#0d2840" stroke="#42a5f5" stroke-width="2"/>
+  <text x="700" y="94" text-anchor="middle" fill="#90caf9" font-size="12" font-weight="bold">WELCOME SCREEN</text>
+  <text x="700" y="112" text-anchor="middle" fill="#b0bec5" font-size="9">Date · Time · Instructions · Plate rules · Rates · In-memory notice</text>
+  <line x1="700" y1="128" x2="700" y2="148" stroke="#00e5c7" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="560" y="150" width="280" height="32" rx="6" fill="#1b3d1b" stroke="#66bb6a"/>
+  <text x="700" y="171" text-anchor="middle" fill="#fff" font-size="10">Press ENTER</text>
+  <line x1="700" y1="182" x2="700" y2="202" stroke="#00e5c7" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- MAIN MENU -->
+  <rect x="420" y="204" width="560" height="200" rx="10" fill="#0d2840" stroke="#42a5f5" stroke-width="2"/>
+  <text x="700" y="228" text-anchor="middle" fill="#42a5f5" font-size="14" font-weight="bold">MAIN MENU (0–11)</text>
+  <text x="440" y="252" fill="#e2e8f0" font-size="9">1 Configure Slot</text>
+  <text x="440" y="268" fill="#e2e8f0" font-size="9">2 Vehicle Entry</text>
+  <text x="440" y="284" fill="#e2e8f0" font-size="9">3 Vehicle Exit</text>
+  <text x="440" y="300" fill="#e2e8f0" font-size="9">4 View Prices</text>
+  <text x="440" y="316" fill="#e2e8f0" font-size="9">5 Update Prices</text>
+  <text x="440" y="332" fill="#e2e8f0" font-size="9">6 Available Slots</text>
+  <text x="440" y="348" fill="#e2e8f0" font-size="9">7 All Slots</text>
+  <text x="440" y="364" fill="#e2e8f0" font-size="9">8 Parked Vehicles</text>
+  <text x="440" y="380" fill="#e2e8f0" font-size="9">9 History</text>
+  <text x="620" y="252" fill="#e2e8f0" font-size="9">10 Revenue</text>
+  <text x="620" y="268" fill="#e2e8f0" font-size="9">11 Search Plate</text>
+  <text x="620" y="284" fill="#f9a825" font-size="9" font-weight="bold">0 Exit Program</text>
+  <text x="620" y="308" fill="#78909c" font-size="8">Input: number 0–11 only</text>
+  <text x="620" y="324" fill="#ef5350" font-size="8">Invalid → retry loop</text>
+  <text x="620" y="340" fill="#78909c" font-size="8">abc / 99 → error message</text>
+
+  <!-- MENU INPUT VALIDATION -->
+  <rect x="560" y="420" width="280" height="36" rx="6" fill="#3d2010" stroke="#f9a825"/>
+  <text x="700" y="442" text-anchor="middle" fill="#ffe082" font-size="10">Validate choice 0–11</text>
+
+  <!-- Branches from main menu -->
+  <line x1="200" y1="456" x2="200" y2="490" stroke="#42a5f5" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="350" y1="456" x2="350" y2="490" stroke="#42a5f5" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="500" y1="456" x2="500" y2="490" stroke="#42a5f5" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="650" y1="456" x2="650" y2="490" stroke="#42a5f5" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="800" y1="456" x2="800" y2="490" stroke="#42a5f5" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="950" y1="456" x2="950" y2="490" stroke="#42a5f5" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="1100" y1="456" x2="1100" y2="490" stroke="#42a5f5" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="1250" y1="456" x2="1250" y2="490" stroke="#ab47bc" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ========== MENU 1: ADD SLOT ========== -->
+  <text x="200" y="486" text-anchor="middle" fill="#f9a825" font-size="11" font-weight="bold">MENU 1</text>
+  <rect x="80" y="492" width="240" height="280" rx="8" fill="#0a1e30" stroke="#42a5f5"/>
+  <text x="200" y="514" text-anchor="middle" fill="#42a5f5" font-size="11" font-weight="bold">ADD PARKING SLOT</text>
+  <rect x="100" y="524" width="200" height="28" rx="4" fill="#1b3d1b" stroke="#66bb6a"/><text x="200" y="542" text-anchor="middle" fill="#fff" font-size="9">Enter Slot ID (S01)</text>
+  <rect x="100" y="558" width="200" height="28" rx="4" fill="#3d2010" stroke="#f9a825"/><text x="200" y="576" text-anchor="middle" fill="#fff" font-size="9">Validate 2–10 alphanumeric</text>
+  <rect x="100" y="592" width="200" height="28" rx="4" fill="#3d2010" stroke="#f9a825"/><text x="200" y="610" text-anchor="middle" fill="#fff" font-size="9">Duplicate ID? → ERROR</text>
+  <rect x="100" y="626" width="200" height="28" rx="4" fill="#1b3d1b" stroke="#66bb6a"/><text x="200" y="644" text-anchor="middle" fill="#fff" font-size="9">Vehicle: 1 Moto 2 Car 3 Truck</text>
+  <rect x="100" y="660" width="200" height="28" rx="4" fill="#1b3d1b" stroke="#66bb6a"/><text x="200" y="678" text-anchor="middle" fill="#fff" font-size="9">Zone: 1 A · 2 B · 3 C</text>
+  <rect x="100" y="694" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="200" y="712" text-anchor="middle" fill="#80cbc4" font-size="9">→ vector&lt;ParkingSlot&gt;</text>
+  <rect x="100" y="728" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="200" y="746" text-anchor="middle" fill="#80cbc4" font-size="9">SUCCESS: ID Type Zone</text>
+  <line x1="200" y1="772" x2="700" y2="3100" stroke="#78909c" stroke-width="1" stroke-dasharray="4" marker-end="url(#a)"/>
+
+  <!-- ========== MENU 2: ENTRY ========== -->
+  <text x="350" y="486" text-anchor="middle" fill="#f9a825" font-size="11" font-weight="bold">MENU 2</text>
+  <rect x="230" y="492" width="240" height="310" rx="8" fill="#0a1e30" stroke="#66bb6a"/>
+  <text x="350" y="514" text-anchor="middle" fill="#66bb6a" font-size="11" font-weight="bold">VEHICLE ENTRY</text>
+  <rect x="250" y="524" width="200" height="28" rx="4" fill="#1b3d1b" stroke="#66bb6a"/><text x="350" y="542" text-anchor="middle" fill="#fff" font-size="9">Enter Plate RAB123A</text>
+  <rect x="250" y="558" width="200" height="28" rx="4" fill="#3d2010" stroke="#f9a825"/><text x="350" y="576" text-anchor="middle" fill="#fff" font-size="9">Validate Rwanda plate</text>
+  <rect x="250" y="592" width="200" height="28" rx="4" fill="#3d1010" stroke="#ef5350"/><text x="350" y="610" text-anchor="middle" fill="#ef9a9a" font-size="9">Already parked? → ERROR</text>
+  <rect x="250" y="626" width="200" height="28" rx="4" fill="#1b3d1b" stroke="#66bb6a"/><text x="350" y="644" text-anchor="middle" fill="#fff" font-size="9">Vehicle: 1 Moto 2 Car 3 Truck</text>
+  <rect x="250" y="660" width="200" height="28" rx="4" fill="#3d2010" stroke="#f9a825"/><text x="350" y="678" text-anchor="middle" fill="#fff" font-size="9">Find free slot by type</text>
+  <rect x="250" y="694" width="200" height="28" rx="4" fill="#3d1010" stroke="#ef5350"/><text x="350" y="712" text-anchor="middle" fill="#ef9a9a" font-size="9">No slot? → ERROR</text>
+  <rect x="250" y="728" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="350" y="746" text-anchor="middle" fill="#80cbc4" font-size="9">Slot → Occupied</text>
+  <rect x="250" y="762" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="350" y="780" text-anchor="middle" fill="#80cbc4" font-size="9">→ map&lt;plate, Record&gt;</text>
+  <line x1="350" y1="802" x2="700" y2="3100" stroke="#78909c" stroke-width="1" stroke-dasharray="4"/>
+
+  <!-- ========== MENU 3: EXIT ========== -->
+  <text x="500" y="486" text-anchor="middle" fill="#f9a825" font-size="11" font-weight="bold">MENU 3</text>
+  <rect x="380" y="492" width="240" height="340" rx="8" fill="#0a1e30" stroke="#f9a825"/>
+  <text x="500" y="514" text-anchor="middle" fill="#f9a825" font-size="11" font-weight="bold">VEHICLE EXIT</text>
+  <rect x="400" y="524" width="200" height="28" rx="4" fill="#1b3d1b" stroke="#66bb6a"/><text x="500" y="542" text-anchor="middle" fill="#fff" font-size="9">Enter Plate RAB123A</text>
+  <rect x="400" y="558" width="200" height="28" rx="4" fill="#3d2010" stroke="#f9a825"/><text x="500" y="576" text-anchor="middle" fill="#fff" font-size="9">Validate plate format</text>
+  <rect x="400" y="592" width="200" height="28" rx="4" fill="#3d1010" stroke="#ef5350"/><text x="500" y="610" text-anchor="middle" fill="#ef9a9a" font-size="9">Not parked? → ERROR</text>
+  <rect x="400" y="626" width="200" height="28" rx="4" fill="#3d1010" stroke="#ef5350"/><text x="500" y="644" text-anchor="middle" fill="#ef9a9a" font-size="9">Truck no tariff? → ERROR</text>
+  <rect x="400" y="660" width="200" height="28" rx="4" fill="#3d2010" stroke="#f9a825"/><text x="500" y="678" text-anchor="middle" fill="#fff" font-size="9">ceil(hours) × rate</text>
+  <rect x="400" y="694" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="500" y="712" text-anchor="middle" fill="#80cbc4" font-size="9">Print RECEIPT</text>
+  <rect x="400" y="728" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="500" y="746" text-anchor="middle" fill="#80cbc4" font-size="9">Slot → Available</text>
+  <rect x="400" y="762" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="500" y="780" text-anchor="middle" fill="#80cbc4" font-size="9">→ vector&lt;Transaction&gt;</text>
+  <rect x="400" y="796" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="500" y="814" text-anchor="middle" fill="#80cbc4" font-size="9">Erase from parked map</text>
+  <line x1="500" y1="832" x2="700" y2="3100" stroke="#78909c" stroke-width="1" stroke-dasharray="4"/>
+
+  <!-- ========== MENU 4 & 5: PRICES ========== -->
+  <text x="650" y="486" text-anchor="middle" fill="#f9a825" font-size="11" font-weight="bold">MENU 4</text>
+  <rect x="530" y="492" width="240" height="120" rx="8" fill="#0a1e30" stroke="#00e5c7"/>
+  <text x="650" y="514" text-anchor="middle" fill="#00e5c7" font-size="11" font-weight="bold">VIEW PRICES</text>
+  <text x="650" y="536" text-anchor="middle" fill="#e2e8f0" font-size="9">Motorcycle 500 RWF/hr</text>
+  <text x="650" y="552" text-anchor="middle" fill="#e2e8f0" font-size="9">Car 1000 RWF/hr</text>
+  <text x="650" y="568" text-anchor="middle" fill="#e2e8f0" font-size="9">Truck: rate OR "Not set"</text>
+  <text x="650" y="596" text-anchor="middle" fill="#80cbc4" font-size="9">No input → display only</text>
+  <line x1="650" y1="612" x2="700" y2="3100" stroke="#78909c" stroke-width="1" stroke-dasharray="4"/>
+
+  <text x="800" y="486" text-anchor="middle" fill="#f9a825" font-size="11" font-weight="bold">MENU 5</text>
+  <rect x="680" y="492" width="240" height="200" rx="8" fill="#0a1e30" stroke="#f9a825"/>
+  <text x="800" y="514" text-anchor="middle" fill="#f9a825" font-size="11" font-weight="bold">UPDATE PRICES</text>
+  <rect x="700" y="524" width="200" height="28" rx="4" fill="#1b3d1b" stroke="#66bb6a"/><text x="800" y="542" text-anchor="middle" fill="#fff" font-size="9">Vehicle: 1 Moto 2 Car 3 Truck</text>
+  <text x="800" y="570" text-anchor="middle" fill="#b0bec5" font-size="8">Show current (Truck may be "Not set")</text>
+  <rect x="700" y="580" width="200" height="28" rx="4" fill="#1b3d1b" stroke="#66bb6a"/><text x="800" y="598" text-anchor="middle" fill="#fff" font-size="9">Enter positive rate RWF/hr</text>
+  <rect x="700" y="614" width="200" height="28" rx="4" fill="#3d1010" stroke="#ef5350"/><text x="800" y="632" text-anchor="middle" fill="#ef9a9a" font-size="9">≤0 or text → retry</text>
+  <rect x="700" y="648" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="800" y="666" text-anchor="middle" fill="#80cbc4" font-size="9">→ map&lt;type, rate&gt;</text>
+  <line x1="800" y1="692" x2="700" y2="3100" stroke="#78909c" stroke-width="1" stroke-dasharray="4"/>
+
+  <!-- ========== MENUS 6-11 REPORTS ========== -->
+  <text x="950" y="486" text-anchor="middle" fill="#f9a825" font-size="11" font-weight="bold">MENUS 6–11</text>
+  <rect x="830" y="492" width="240" height="280" rx="8" fill="#0a1e30" stroke="#ab47bc"/>
+  <text x="950" y="514" text-anchor="middle" fill="#ab47bc" font-size="11" font-weight="bold">REPORTS &amp; SEARCH</text>
+  <text x="950" y="538" text-anchor="middle" fill="#e2e8f0" font-size="9">6 Available Slots → list free</text>
+  <text x="950" y="556" text-anchor="middle" fill="#e2e8f0" font-size="9">7 All Slots → list all + status</text>
+  <text x="950" y="574" text-anchor="middle" fill="#e2e8f0" font-size="9">8 Parked → plate type slot zone</text>
+  <text x="950" y="592" text-anchor="middle" fill="#e2e8f0" font-size="9">9 History → transactions table</text>
+  <text x="950" y="610" text-anchor="middle" fill="#e2e8f0" font-size="9">10 Revenue → total RWF + count</text>
+  <rect x="850" y="622" width="200" height="28" rx="4" fill="#1b3d1b" stroke="#66bb6a"/><text x="950" y="640" text-anchor="middle" fill="#fff" font-size="9">11 Search: Enter plate</text>
+  <rect x="850" y="656" width="200" height="28" rx="4" fill="#3d2010" stroke="#f9a825"/><text x="950" y="674" text-anchor="middle" fill="#fff" font-size="9">Validate plate format</text>
+  <rect x="850" y="690" width="200" height="28" rx="4" fill="#0d3344" stroke="#00e5c7"/><text x="950" y="708" text-anchor="middle" fill="#80cbc4" font-size="9">PARKED / EXITED / Not found</text>
+  <text x="950" y="738" text-anchor="middle" fill="#78909c" font-size="8">Empty lists → friendly message</text>
+  <text x="950" y="756" text-anchor="middle" fill="#78909c" font-size="8">No extra input for 6–10</text>
+  <line x1="950" y1="772" x2="700" y2="3100" stroke="#78909c" stroke-width="1" stroke-dasharray="4"/>
+
+  <!-- ========== MENU 0 EXIT ========== -->
+  <text x="1250" y="486" text-anchor="middle" fill="#ab47bc" font-size="11" font-weight="bold">MENU 0</text>
+  <rect x="1130" y="492" width="240" height="80" rx="8" fill="#1a1040" stroke="#ab47bc"/>
+  <text x="1250" y="518" text-anchor="middle" fill="#e1bee7" font-size="11" font-weight="bold">EXIT PROGRAM</text>
+  <text x="1250" y="540" text-anchor="middle" fill="#b0bec5" font-size="9">Goodbye message</text>
+  <text x="1250" y="558" text-anchor="middle" fill="#ef5350" font-size="9">All data discarded</text>
+  <line x1="1250" y1="572" x2="1250" y2="3140" stroke="#ab47bc" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- ========== SHARED SUB-MENUS ========== -->
+  <rect x="40" y="880" width="1320" height="200" rx="10" fill="#0d2840" stroke="#42a5f5" stroke-width="2"/>
+  <text x="700" y="908" text-anchor="middle" fill="#42a5f5" font-size="13" font-weight="bold">SHARED SUB-INPUTS (used in menus 1, 2, 3, 5, 11)</text>
+
+  <rect x="60" y="922" width="300" height="140" rx="6" fill="#1b3d1b" stroke="#66bb6a"/>
+  <text x="210" y="944" text-anchor="middle" fill="#66bb6a" font-size="11" font-weight="bold">VEHICLE TYPE MENU</text>
+  <text x="210" y="966" text-anchor="middle" fill="#fff" font-size="9">1 → Motorcycle</text>
+  <text x="210" y="984" text-anchor="middle" fill="#fff" font-size="9">2 → Car</text>
+  <text x="210" y="1002" text-anchor="middle" fill="#fff" font-size="9">3 → Truck</text>
+  <text x="210" y="1024" text-anchor="middle" fill="#ef5350" font-size="8">4+ → retry</text>
+  <text x="210" y="1042" text-anchor="middle" fill="#78909c" font-size="8">Used: menu 1, 2, 5</text>
+
+  <rect x="380" y="922" width="300" height="140" rx="6" fill="#1b3d1b" stroke="#66bb6a"/>
+  <text x="530" y="944" text-anchor="middle" fill="#66bb6a" font-size="11" font-weight="bold">ZONE MENU</text>
+  <text x="530" y="966" text-anchor="middle" fill="#fff" font-size="9">1 → Zone A</text>
+  <text x="530" y="984" text-anchor="middle" fill="#fff" font-size="9">2 → Zone B</text>
+  <text x="530" y="1002" text-anchor="middle" fill="#fff" font-size="9">3 → Zone C</text>
+  <text x="530" y="1024" text-anchor="middle" fill="#ef5350" font-size="8">4+ → retry</text>
+  <text x="530" y="1042" text-anchor="middle" fill="#78909c" font-size="8">Used: menu 1 only</text>
+
+  <rect x="700" y="922" width="300" height="140" rx="6" fill="#1b3d1b" stroke="#66bb6a"/>
+  <text x="850" y="944" text-anchor="middle" fill="#66bb6a" font-size="11" font-weight="bold">PLATE INPUT</text>
+  <text x="850" y="966" text-anchor="middle" fill="#fff" font-size="9">RAB123A format</text>
+  <text x="850" y="984" text-anchor="middle" fill="#66bb6a" font-size="8">RA + letter + 3 digits + letter</text>
+  <text x="850" y="1002" text-anchor="middle" fill="#ef5350" font-size="8">Space → reject</text>
+  <text x="850" y="1020" text-anchor="middle" fill="#ef5350" font-size="8">Wrong length → reject</text>
+  <text x="850" y="1042" text-anchor="middle" fill="#78909c" font-size="8">Used: menu 2, 3, 11</text>
+
+  <rect x="1020" y="922" width="320" height="140" rx="6" fill="#1b3d1b" stroke="#66bb6a"/>
+  <text x="1180" y="944" text-anchor="middle" fill="#66bb6a" font-size="11" font-weight="bold">SLOT ID INPUT</text>
+  <text x="1180" y="966" text-anchor="middle" fill="#fff" font-size="9">2–10 alphanumeric</text>
+  <text x="1180" y="984" text-anchor="middle" fill="#ef5350" font-size="8">Special chars → reject</text>
+  <text x="1180" y="1002" text-anchor="middle" fill="#ef5350" font-size="8">Duplicate → reject</text>
+  <text x="1180" y="1024" text-anchor="middle" fill="#78909c" font-size="8">Used: menu 1 only</text>
+
+  <!-- ========== IN-MEMORY DATA LAYER ========== -->
+  <rect x="200" y="1120" width="1000" height="160" rx="10" fill="#2a1f08" stroke="#f9a825" stroke-width="2"/>
+  <text x="700" y="1148" text-anchor="middle" fill="#f9a825" font-size="14" font-weight="bold">IN-MEMORY DATA (lost on close)</text>
+  <rect x="230" y="1162" width="220" height="60" rx="6" fill="#1a1508" stroke="#f9a825"/><text x="340" y="1188" text-anchor="middle" fill="#ffe082" font-size="10">vector&lt;ParkingSlot&gt;</text><text x="340" y="1206" text-anchor="middle" fill="#b0bec5" font-size="8">slots · occupied flag</text>
+  <rect x="470" y="1162" width="220" height="60" rx="6" fill="#1a1508" stroke="#f9a825"/><text x="580" y="1188" text-anchor="middle" fill="#ffe082" font-size="10">map&lt;plate, Record&gt;</text><text x="580" y="1206" text-anchor="middle" fill="#b0bec5" font-size="8">active parked vehicles</text>
+  <rect x="710" y="1162" width="220" height="60" rx="6" fill="#1a1508" stroke="#f9a825"/><text x="820" y="1188" text-anchor="middle" fill="#ffe082" font-size="10">vector&lt;Transaction&gt;</text><text x="820" y="1206" text-anchor="middle" fill="#b0bec5" font-size="8">exit history + fees</text>
+  <rect x="950" y="1162" width="220" height="60" rx="6" fill="#1a1508" stroke="#f9a825"/><text x="1060" y="1188" text-anchor="middle" fill="#ffe082" font-size="10">map&lt;type, rate&gt;</text><text x="1060" y="1206" text-anchor="middle" fill="#b0bec5" font-size="8">Moto 500 · Car 1000 · Truck?</text>
+
+  <!-- ========== OOP CLASSES ========== -->
+  <rect x="200" y="1310" width="1000" height="90" rx="10" fill="#0a1e30" stroke="#42a5f5"/>
+  <text x="700" y="1336" text-anchor="middle" fill="#42a5f5" font-size="12" font-weight="bold">OOP: ParkingSlot · Vehicle · Car · Motorcycle · Truck · ParkingManager</text>
+  <text x="700" y="1360" text-anchor="middle" fill="#b0bec5" font-size="9">Inheritance: Car/Motorcycle/Truck extend Vehicle</text>
+  <text x="700" y="1380" text-anchor="middle" fill="#b0bec5" font-size="9">ParkingManager owns all collections and business logic</text>
+
+  <!-- ========== FULL ERROR BRANCH MAP ========== -->
+  <rect x="40" y="1430" width="1320" height="520" rx="10" fill="#0d2840" stroke="#ef5350" stroke-width="2"/>
+  <text x="700" y="1458" text-anchor="middle" fill="#ef5350" font-size="13" font-weight="bold">ALL ERROR BRANCHES → BACK TO MAIN MENU</text>
+
+  <text x="120" y="1490" fill="#ef9a9a" font-size="10" font-weight="bold">Main menu input</text>
+  <text x="120" y="1510" fill="#b0bec5" font-size="9">• Non-number → "Invalid input" loop</text>
+  <text x="120" y="1528" fill="#b0bec5" font-size="9">• &lt;0 or &gt;11 → "Pick 0 to 11" loop</text>
+
+  <text x="120" y="1560" fill="#ef9a9a" font-size="10" font-weight="bold">Menu 1 Add Slot</text>
+  <text x="120" y="1580" fill="#b0bec5" font-size="9">• Bad slot ID → retry</text>
+  <text x="120" y="1598" fill="#b0bec5" font-size="9">• Duplicate ID → "already exists"</text>
+  <text x="120" y="1616" fill="#b0bec5" font-size="9">• Bad vehicle/zone choice → retry</text>
+
+  <text x="120" y="1648" fill="#ef9a9a" font-size="10" font-weight="bold">Menu 2 Entry</text>
+  <text x="120" y="1668" fill="#b0bec5" font-size="9">• Bad plate → retry</text>
+  <text x="120" y="1686" fill="#b0bec5" font-size="9">• Already parked → stop</text>
+  <text x="120" y="1704" fill="#b0bec5" font-size="9">• No free slot for type → stop</text>
+
+  <text x="500" y="1490" fill="#ef9a9a" font-size="10" font-weight="bold">Menu 3 Exit</text>
+  <text x="500" y="1510" fill="#b0bec5" font-size="9">• Bad plate → retry</text>
+  <text x="500" y="1528" fill="#b0bec5" font-size="9">• Not parked → "Vehicle not found"</text>
+  <text x="500" y="1546" fill="#b0bec5" font-size="9">• Truck no tariff → "Use menu 5"</text>
+
+  <text x="500" y="1578" fill="#ef9a9a" font-size="10" font-weight="bold">Menu 5 Update Price</text>
+  <text x="500" y="1598" fill="#b0bec5" font-size="9">• Bad vehicle choice → retry</text>
+  <text x="500" y="1616" fill="#b0bec5" font-size="9">• Rate ≤ 0 or non-number → retry</text>
+
+  <text x="500" y="1648" fill="#ef9a9a" font-size="10" font-weight="bold">Menu 11 Search</text>
+  <text x="500" y="1668" fill="#b0bec5" font-size="9">• Bad plate → retry</text>
+  <text x="500" y="1686" fill="#b0bec5" font-size="9">• Not in system → "Not found"</text>
+
+  <text x="880" y="1490" fill="#66bb6a" font-size="10" font-weight="bold">Empty-state outputs (not errors)</text>
+  <text x="880" y="1510" fill="#b0bec5" font-size="9">• Menu 6: "No available slots"</text>
+  <text x="880" y="1528" fill="#b0bec5" font-size="9">• Menu 7: "No slots yet"</text>
+  <text x="880" y="1546" fill="#b0bec5" font-size="9">• Menu 8: "None parked"</text>
+  <text x="880" y="1564" fill="#b0bec5" font-size="9">• Menu 9: "No history yet"</text>
+  <text x="880" y="1582" fill="#b0bec5" font-size="9">• Menu 10: 0 RWF if empty</text>
+  <text x="880" y="1600" fill="#b0bec5" font-size="9">• Menu 4: Truck shows "Not set"</text>
+
+  <!-- Plate validation examples -->
+  <rect x="80" y="1740" width="1240" height="90" rx="6" fill="#3d1010" stroke="#ef5350"/>
+  <text x="700" y="1764" text-anchor="middle" fill="#ef9a9a" font-size="11" font-weight="bold">PLATE VALIDATION BRANCHES</text>
+  <text x="200" y="1790" fill="#66bb6a" font-size="9">✓ RAB123A · RAE456B · RAI789C</text>
+  <text x="200" y="1808" fill="#ef5350" font-size="9">✗ RAB 123A (space) · RAB12A (length) · XYB123A (no RA)</text>
+  <text x="750" y="1790" fill="#66bb6a" font-size="9">✓ Auto uppercase rab123a → RAB123A</text>
+  <text x="750" y="1808" fill="#ef5350" font-size="9">✗ RAB123 (too short) · RAB123AB (too long)</text>
+
+  <!-- Billing branch -->
+  <rect x="80" y="1850" width="1240" height="70" rx="6" fill="#3d2010" stroke="#f9a825"/>
+  <text x="700" y="1874" text-anchor="middle" fill="#ffe082" font-size="11" font-weight="bold">BILLING BRANCH (Menu 3 only)</text>
+  <text x="700" y="1896" text-anchor="middle" fill="#b0bec5" font-size="9">minutes = exit − entry · hours = ceil(minutes/60) · minimum 1 hour · fee = hours × rate at exit time</text>
+
+  <!-- Return loop -->
+  <rect x="480" y="3060" width="440" height="44" rx="8" fill="#0d2840" stroke="#42a5f5" stroke-width="2"/>
+  <text x="700" y="3088" text-anchor="middle" fill="#42a5f5" font-size="12" font-weight="bold">↺ RETURN TO MAIN MENU (all menus except 0)</text>
+
+  <rect x="580" y="3140" width="240" height="40" rx="8" fill="#1a1040" stroke="#ab47bc" stroke-width="2"/>
+  <text x="700" y="3165" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">END (Menu 0)</text>
+
+</svg>
+
+</div>
+</body>
+</html>
